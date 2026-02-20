@@ -39,9 +39,9 @@
 
   <!-- FFmpeg executables bundled -->
   <ItemGroup>
-    <EmbeddedResource Include="ThirdParty\bin\ffmpeg.exe" />
-    <EmbeddedResource Include="ThirdParty\bin\ffplay.exe" />
-    <EmbeddedResource Include="ThirdParty\bin\ffprobe.exe" />
+    <Content Include="ThirdParty\bin\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <!-- Embed all PNG icons that live directly under VPT\Assets -->
@@ -49,8 +49,16 @@
     <EmbeddedResource Include="Assets\*.png" />
   </ItemGroup>
 
+  <!-- Also copy Assets to output directory for development/debug runs -->
+  <ItemGroup>
+    <Content Include="Assets\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
   <!-- Keep the raw ICO so the compiler can use it for the exe icon -->
   <ItemGroup>
     <None Include="Assets\AppIcon.ico" />
   </ItemGroup>
+
 </Project>
